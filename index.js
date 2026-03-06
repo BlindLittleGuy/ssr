@@ -18,14 +18,22 @@ app.get('/her', (req, res) => {
     `);
 });
 
-app.get('/deltagere-1', (req, res) => {
-    res.send(`
-        <ul> 
-            <li>Carston</li>
-            <li>Carson</li>
-            <li>Cars</li>
-        </ul>
-    `);
+app.get('/deltagere-2', async (req, res) => {
+    // Henter data fra databasen:
+    const result = await pool.query('SELECT * FROM users');
+
+    // Starter en html-liste:
+    let html = "<h1>Deltagere</h1>"
+    html += "<ul>"
+
+    // Legger til en <li> for hver rad i databasen:
+    for( const row of result.rows ) {
+        html += "</li><li>" + row.name + "</li>"
+    }
+
+    // Avslutter html-listen og returnerer resultatet:
+    html += "</ul>"
+    res.send(html);
 });
 
 app.get('/api', (req, res) => {
@@ -35,4 +43,15 @@ app.get('/api', (req, res) => {
 // Så starter vi serveren, som nå lytter på port 3000:
 app.listen(3000, () => {
     console.log('Server listening on port 3000');
+});
+
+// Først refererer vi til driveren (som ligger i node_modules)
+const { Pool } = require('pg');
+
+// Så lager vi en forbindelse til databasen
+const pool = new Pool({
+  user: 'postgres',
+  password: 'mysecretpassword',
+  host: 'localhost',
+  port: 5432,
 });
