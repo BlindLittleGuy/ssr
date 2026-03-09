@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="utf-8" />
+    <title>Skuespillere og filmer</title>
+</head>
+<body>
+    <h1>Skuespillere og filmer</h1>
+    <ul id="liste"></ul>
+
+    <script>
+        async function hentData() {
+            const response = await fetch('/skuespillere-og-filmer-json');
+            if (!response.ok) throw new Error('Network response was not ok: ' + response.status);
+            const data = await response.json();
+            const liste = document.getElementById('liste');
+
+            if (data.length === 0) {
+                liste.textContent = 'Ingen data funnet – sjekk at du har kjørt SQL-skriptet.';
+                return;
+            }
+
+            data.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.skuespiller} – ${item.film}`;
+                liste.appendChild(li);
+            });
+        }
+
+        hentData().catch(console.error);
+    </script>
+</body>
+</html>
