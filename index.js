@@ -52,6 +52,16 @@ app.get('/deltagere-json', async (req, res) => {
     res.json(result.rows);
 });
 
+app.post('/deltagere', async (req, res) => {
+    const data = req.body;
+    console.log('Lagrer deltager: ', data)
+    const query = 'INSERT INTO users (name) VALUES ($1)';
+    const values = [data.name];
+    await pool.query(query, values);
+    console.log('Lagret deltager: ', data)
+    res.send('Data lagret');
+});
+
 // BILMERKER
 app.get('/bilmerker', async (req, res) => {
     // Henter data fra databasen:
